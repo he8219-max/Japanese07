@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="build" content="2026-12-02.1">
+  <meta name="theme-color" content="#080817">
+  <title>NovaOS — Tokyo Neon Edition</title>
+  <link rel="stylesheet" href="style.css?v=2026-12-02.1">
+  <script src="script.js?v=2026-12-02.1" defer></script>
+</head>
+<body>
+  <div id="startup-screen">
+    <div class="startup-content">
+      <div class="startup-logo">ノヴァ</div>
+      <h1>NOVA OS</h1><p>TOKYO NEON EDITION</p>
+      <div class="loading-bar"><div class="loading-progress"></div></div>
+      <p class="startup-status">INITIALIZING SYSTEM...</p>
+    </div>
+  </div>
+  <main id="desktop">
+    <div id="wallpaper">
+      <div class="city-sky"></div>
+      <div class="city-building building-one"></div>
+      <div class="city-building building-two"></div>
+      <div class="city-building building-three"></div>
+      <div class="neon-sign sign-one">東京</div><div class="neon-sign sign-two">ネオン</div><div class="neon-sign sign-three">未来</div>
+      <canvas id="rain-canvas"></canvas><div class="city-glow"></div>
+    </div>
+    <div id="desktop-icons">
+      <button class="desktop-icon" data-app="files"><span class="app-icon">📁</span><span>Files</span></button>
+      <button class="desktop-icon" data-app="editor"><span class="app-icon">📝</span><span>Text Editor</span></button>
+      <button class="desktop-icon" data-app="calculator"><span class="app-icon">🧮</span><span>Calculator</span></button>
+      <button class="desktop-icon" data-app="images"><span class="app-icon">🖼️</span><span>Image Viewer</span></button>
+      <button class="desktop-icon" data-app="media"><span class="app-icon">🎵</span><span>Media Player</span></button>
+      <button class="desktop-icon" data-app="pdf"><span class="app-icon">📄</span><span>PDF Viewer</span></button>
+      <button class="desktop-icon" data-app="settings"><span class="app-icon">⚙️</span><span>Settings</span></button>
+      <button class="desktop-icon" data-app="games"><span class="app-icon">🎮</span><span>Game Launcher</span></button>
+    </div>
+    <div id="window-container">
+      <section class="window" id="window-files" data-app="files" hidden><header class="window-header"><span>📁 File Manager</span><div class="window-controls"><button data-action="minimize">−</button><button data-action="maximize">□</button><button data-action="close">×</button></div></header><div class="window-content"><h2>File Manager</h2><p>Open files from your device.</p><input type="file" id="file-picker" multiple><div id="file-drop-zone">Drag and drop files here</div><div id="file-list"></div></div></section>
+      <section class="window" id="window-editor" data-app="editor" hidden><header class="window-header"><span>📝 Text Editor</span><div class="window-controls"><button data-action="minimize">−</button><button data-action="maximize">□</button><button data-action="close">×</button></div></header><div class="window-content"><div class="editor-toolbar"><button id="new-file">New</button><button id="open-text">Open</button><button id="save-text">Save</button></div><textarea id="text-editor" placeholder="Start writing..."></textarea></div></section>
+      <section class="window" id="window-calculator" data-app="calculator" hidden><header class="window-header"><span>🧮 Calculator</span><div class="window-controls"><button data-action="minimize">−</button><button data-action="maximize">□</button><button data-action="close">×</button></div></header><div class="window-content"><input id="calculator-display" value="0" readonly><div id="calculator-buttons"><button data-calc="clear">C</button><button data-calc="backspace">⌫</button><button data-calc="/">÷</button><button data-calc="*">×</button><button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button data-calc="-">−</button><button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button data-calc="+">+</button><button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button data-calc="=">=</button><button data-calc="0">0</button><button data-calc=".">.</button></div></div></section>
+      <section class="window" id="window-images" data-app="images" hidden><header class="window-header"><span>🖼️ Image Viewer</span><div class="window-controls"><button data-action="minimize">−</button><button data-action="maximize">□</button><button data-action="close">×</button></div></header><div class="window-content"><input type="file" id="image-picker" accept="image/*"><div class="image-toolbar"><button id="image-zoom-in">Zoom +</button><button id="image-zoom-out">Zoom −</button><button id="image-rotate">Rotate</button></div><div id="image-display"><img id="viewer-image" alt="Selected image"></div></div></section>
+      <section class="window" id="window-media" data-app="media" hidden><header class="window-header"><span>🎵 Media Player</span><div class="window-controls"><button data-action="minimize">−</button><button data-action="maximize">□</button><button data-action="close">×</button></div></header><div class="window-content"><input type="file" id="media-picker" accept="audio/*,video/*"><audio id="audio-player" controls hidden></audio><video id="video-player" controls playsinline hidden></video></div></section>
+      <section class="window" id="window-pdf" data-app="pdf" hidden><header class="window-header"><span>📄 PDF Viewer</span><div class="window-controls"><button data-action="minimize">−</button><button data-action="maximize">□</button><button data-action="close">×</button></div></header><div class="window-content"><input type="file" id="pdf-picker" accept="application/pdf"><iframe id="pdf-viewer" title="PDF Document" hidden></iframe></div></section>
+      <section class="window" id="window-settings" data-app="settings" hidden><header class="window-header"><span>⚙️ Settings</span><div class="window-controls"><button data-action="minimize">−</button><button data-action="maximize">□</button><button data-action="close">×</button></div></header><div class="window-content"><h2>System Settings</h2><label>Theme <select id="theme-selector"><option value="dark">Cyberpunk Dark</option><option value="light">Neon Light</option></select></label><label>Accent Color <input type="color" id="accent-color" value="#00f0ff"></label><label>Wallpaper <input type="file" id="wallpaper-picker" accept="image/*"></label><button id="reset-settings">Reset Settings</button></div></section>
+      <section class="window" id="window-games" data-app="games" hidden><header class="window-header"><span>🎮 Game Launcher</span><div class="window-controls"><button data-action="minimize">−</button><button data-action="maximize">□</button><button data-action="close">×</button></div></header><div class="window-content"><h2>Game Launcher</h2><p>Launch your favorite browser games.</p><div id="game-list"></div><button id="add-game">+ Add Game</button></div></section>
+    </div>
+    <div id="start-menu" hidden><div class="start-menu-header"><h2>NovaOS</h2><span>東京ネオン</span></div><input type="search" id="app-search" placeholder="Search applications..."><div id="start-app-list"></div></div>
+    <footer id="taskbar"><button id="start-button"><span>ノヴァ</span></button><div id="taskbar-apps"></div><div id="system-tray"><span id="network-status">◉</span><button id="theme-toggle" title="Switch theme">◐</button><div id="clock-container"><div id="clock">12:00</div><div id="date">12/02/2026</div></div></div></footer>
+  </main>
+</body>
+</html>
